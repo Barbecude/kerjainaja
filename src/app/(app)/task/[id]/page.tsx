@@ -10,6 +10,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getCategoryLabel } from "@/lib/categories";
 import { Badge } from "@/components/ui/badge";
+import { ImageViewer } from "@/components/ImageViewer";
+import { formatRupiah } from "@/lib/utils";
 
 export default async function TaskDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
@@ -52,8 +54,12 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
       </div>
 
       {task.thumbnailUrl && (
-        <div className="w-full aspect-video relative border-b bg-muted/20">
-          <img src={task.thumbnailUrl} alt={task.title} className="w-full h-full object-cover" />
+        <div className="max-w-md mx-auto">
+          <ImageViewer 
+            src={task.thumbnailUrl} 
+            alt={task.title} 
+            className="w-full aspect-video relative border-b bg-muted/20"
+          />
         </div>
       )}
 
@@ -96,7 +102,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
           <span className="font-semibold text-foreground text-sm">Bayaran</span>
           <div className="flex items-center gap-1.5 font-bold text-base text-primary">
             <Banknote className="w-5 h-5" />
-            <span>Rp {task.reward}</span>
+            <span>Rp {formatRupiah(task.reward)}</span>
           </div>
         </div>
 

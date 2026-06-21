@@ -24,6 +24,7 @@ export async function GET(req: NextRequest) {
         title: tasks.title,
         reward: tasks.reward,
         thumbnailUrl: tasks.thumbnailUrl,
+        authorId: tasks.authorId,
         authorName: tasks.authorName,
         authorAvatar: tasks.authorAvatar,
         category: tasks.category,
